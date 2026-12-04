@@ -23,13 +23,30 @@
             line-height: 1.7;
         }
         .container { max-width: 820px; margin: 0 auto; padding: 40px 24px 80px; }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            gap: 12px;
+        }
         .back-link {
-            display: inline-block;
             color: var(--accent-primary);
             text-decoration: none;
             font-weight: 600;
-            margin-bottom: 24px;
             font-size: 0.95rem;
+        }
+        .lang-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            padding: 4px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+        }
+        .lang-link:hover {
+            color: var(--text-primary);
+            border-color: var(--accent-primary);
         }
         .doc-card {
             background-color: var(--bg-card);
@@ -56,10 +73,13 @@
 </head>
 <body>
     <div class="container">
-        <a href="index.html" class="back-link">&larr; Înapoi la Nodus Shift</a>
+        <div class="top-nav">
+            <a href="index.html" class="back-link">&larr; Înapoi la Nodus Shift</a>
+            <a href="cellarkeep-privacy-en.html" class="lang-link">Read in English</a>
+        </div>
         <div class="doc-card">
             <h1>Politica de Confidențialitate — CellarKeep</h1>
-            <p class="meta">Ultima actualizare: Noiembrie 2026 &bull; Dezvoltat de Nodus Shift</p>
+            <p class="meta">Ultima actualizare: Decembrie 2026 &bull; Dezvoltat de Nodus Shift</p>
 
             <div class="short-version">
                 <strong>Pe scurt:</strong> Crama ta îți aparține și nimeni altcineva nu o vede. Nu vindem datele tale, nu afișăm reclame, nu folosim trackere de publicitate, iar datele sunt stocate securizat în Uniunea Europeană.
@@ -88,7 +108,7 @@
             <h2>3. Scopul și temeiul legal (GDPR Art. 6)</h2>
             <ul>
                 <li><strong>Furnizarea aplicației (Executarea contractului — Art. 6 alin. 1 lit. b):</strong> Gestionarea cramei personale, a istoricului de consum, a profilului gustativ și a funcțiilor Vesper AI.</li>
-                <li><strong>Sincronizarea cu Vaultis (Consimțământ / Executarea contractului):</strong> Transmiterea opțională a valorii achizițiilor de vinuri către aplicația <strong>Vaultis</strong>, doar dacă activați această opțiune pe același cont.</li>
+                <li><strong>Sincronizarea cu Arcaris (Consimțământ / Executarea contractului):</strong> Transmiterea opțională a valorii achizițiilor de vinuri către aplicația <strong>Arcaris</strong>, doar dacă activați această opțiune pe același cont.</li>
                 <li><strong>Securitate, prevenirea abuzurilor și suport (Interes legitim — Art. 6 alin. 1 lit. f):</strong> Menținerea stabilității serviciului și rezolvarea solicitărilor trimise de dumneavoastră.</li>
             </ul>
 
@@ -99,9 +119,9 @@
                 <li><strong>Google (Google OAuth &amp; Google Gemini API):</strong> Autentificarea contului și procesarea solicitărilor AI (OCR etichete, analiză gustativă și recomandări Vesper AI). Solicitările trimise către API-ul AI conțin strict datele necesare sarcinii (fără numele sau adresa dumneavoastră de e-mail) și <strong>nu sunt utilizate pentru antrenarea modelelor AI publice</strong>.</li>
             </ul>
 
-            <h2>5. Sincronizarea cu aplicația Vaultis</h2>
+            <h2>5. Sincronizarea cu aplicația Arcaris</h2>
             <p>
-                Dacă alegeți să conectați CellarKeep cu <strong>Vaultis</strong>, aplicația transmite exclusiv metadatele tranzacției (suma, data și categoria achiziției) printr-un canal securizat server-to-server (HTTPS/TLS), asociat strict identificatorului dumneavoastră unic (<code>user_id</code>). Puteți dezactiva oricând această legătură din setări.
+                Dacă alegeți să conectați CellarKeep cu <strong>Arcaris</strong>, aplicația transmite exclusiv metadatele tranzacției (suma, data și categoria achiziției) printr-un canal securizat server-to-server (HTTPS/TLS), asociat strict identificatorului dumneavoastră unic (<code>user_id</code>). Puteți dezactiva oricând această legătură din setări.
             </p>
 
             <h2>6. Păstrarea și ștergerea datelor</h2>
