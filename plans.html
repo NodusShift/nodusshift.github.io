@@ -26,14 +26,57 @@
             line-height: 1.7;
         }
         .container { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            gap: 12px;
+        }
         .back-link {
             display: inline-block;
             color: var(--accent-primary);
             text-decoration: none;
             font-weight: 600;
-            margin-bottom: 24px;
             font-size: 0.95rem;
         }
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background-color: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            font-size: 0.8rem;
+            font-weight: 600;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 2px 4px;
+            font-family: inherit;
+            font-size: inherit;
+            font-weight: inherit;
+            line-height: 1;
+            transition: color 0.2s ease;
+        }
+        .lang-btn:hover { color: var(--text-primary); }
+        .lang-btn.active {
+            color: var(--text-primary);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        .lang-sep {
+            color: var(--border-color);
+            user-select: none;
+            line-height: 1;
+        }
+
         .header-block { margin-bottom: 28px; }
         .header-block h1 {
             font-size: clamp(1.8rem, 4vw, 2.35rem);
@@ -209,22 +252,30 @@
 </head>
 <body>
     <div class="container">
-        <a href="index.html" class="back-link">&larr; Înapoi la Nodus Shift</a>
+        <div class="top-nav">
+            <a href="index.html" class="back-link" data-i18n="back_home">&larr; Înapoi la Nodus Shift</a>
+
+            <div class="lang-switch" role="group" aria-label="Language selector">
+                <button type="button" class="lang-btn active" data-lang="ro">RO</button>
+                <span class="lang-sep">|</span>
+                <button type="button" class="lang-btn" data-lang="en">EN</button>
+            </div>
+        </div>
 
         <div class="header-block">
-            <h1>Planuri de utilizare &amp; Credite AI</h1>
-            <p>
+            <h1 data-i18n="page_title">Planuri de utilizare &amp; Credite AI</h1>
+            <p data-i18n="page_subtitle">
                 Fiecare aplicație din ecosistemul Nodus Shift are un mecanism transparent de alocare a resurselor AI, adaptat specificului său. Funcțiile de administrare manuală rămân disponibile fără restricții.
             </p>
         </div>
 
-        <div class="testing-banner">
-            <strong>Status curent (Open Testing / Early Access):</strong> În perioada de testare publică, abonamentele comerciale și achizițiile din aplicație nu sunt încă activate. Utilizatorii primesc acces promoțional gratuit pentru a testa funcționalitățile aplicațiilor.
+        <div class="testing-banner" data-i18n="testing_banner">
+            <strong>Status curent (Closed Testing / Early Access):</strong> În perioada de testare închisă, abonamentele comerciale și achizițiile din aplicație nu sunt încă activate. Utilizatorii primesc acces promoțional gratuit pentru a testa funcționalitățile aplicațiilor.
         </div>
 
         <nav class="quick-jump" aria-label="Navigare rapidă aplicații">
-            <a href="#cellarkeep-plans" class="jump-btn">🍷 CellarKeep — Planuri &amp; Credite</a>
-            <a href="#Arcaris-plans" class="jump-btn">📊 Arcaris — Planuri &amp; Sesiuni Arcaris AI</a>
+            <a href="#cellarkeep-plans" class="jump-btn" data-i18n="jump_ck">🍷 CellarKeep — Planuri &amp; Credite</a>
+            <a href="#arcaris-plans" class="jump-btn" data-i18n="jump_ar">📊 Arcaris — Planuri &amp; Sesiuni Arcaris AI</a>
         </nav>
 
         <!-- ==================== CELLARKEEP ==================== -->
@@ -233,93 +284,93 @@
                 <img src="cellarkeep-icon.png" alt="CellarKeep">
                 <div>
                     <h2>CellarKeep</h2>
-                    <span>Sistem bazat pe credite AI per acțiune + pachete extra fără expirare</span>
+                    <span data-i18n="ck_tagline">Sistem bazat pe credite AI per acțiune + pachete extra fără expirare</span>
                 </div>
             </div>
 
             <div class="tiers-grid">
                 <!-- Anonymous -->
                 <article class="tier-card">
-                    <span class="tier-badge neutral">Fără cont</span>
-                    <h3>Mod Anonim</h3>
-                    <div class="quota-pill">1 credit AI / lună</div>
+                    <span class="tier-badge neutral" data-i18n="ck_anon_badge">Fără cont</span>
+                    <h3 data-i18n="ck_anon_title">Mod Anonim</h3>
+                    <div class="quota-pill" data-i18n="ck_anon_quota">1 credit AI / lună</div>
                     <ul class="feature-list">
-                        <li>Testare rapidă fără crearea unui cont</li>
-                        <li>Administrare manuală locală a colecției</li>
-                        <li>1 acțiuni Vesper AI / OCR incluse lunar</li>
+                        <li data-i18n="ck_anon_f1">Testare rapidă fără crearea unui cont</li>
+                        <li data-i18n="ck_anon_f2">Administrare manuală locală a colecției</li>
+                        <li data-i18n="ck_anon_f3">1 acțiune Vesper AI / OCR inclusă lunar</li>
                     </ul>
                 </article>
 
                 <!-- Essentials -->
                 <article class="tier-card">
-                    <span class="tier-badge">Cont înregistrat</span>
+                    <span class="tier-badge" data-i18n="ck_ess_badge">Cont înregistrat</span>
                     <h3>Essentials</h3>
-                    <div class="quota-pill">15 credite AI / lună (+15 bonus la înregistrare)</div>
+                    <div class="quota-pill" data-i18n="ck_ess_quota">15 credite AI / lună (+15 bonus la înregistrare)</div>
                     <ul class="feature-list">
-                        <li><strong>+15 credite AI bonus</strong> la crearea contului</li>
-                        <li>15 credite AI lunare (se resetează la fiecare ciclu)</li>
-                        <li>Gestiune completă a cramei, istoricului și profilului gustativ statistic</li>
-                        <li>Creare manuala a rastelelor cu limita la 15 sloturi per rastel si widget de temperatura global setat manual</li>
-                        <li>Sincronizare opțională către Arcaris</li>
+                        <li data-i18n="ck_ess_f1"><strong>+15 credite AI bonus</strong> la crearea contului</li>
+                        <li data-i18n="ck_ess_f2">15 credite AI lunare (se resetează la fiecare ciclu)</li>
+                        <li data-i18n="ck_ess_f3">Gestiune completă a cramei, istoricului și profilului gustativ statistic</li>
+                        <li data-i18n="ck_ess_f4">Creare manuală a rastelelor (până la 15 sloturi/rastel) și temperatură ambientală globală</li>
+                        <li data-i18n="ck_ess_f5">Sincronizare opțională către Arcaris</li>
                     </ul>
                 </article>
 
                 <!-- Reserve -->
                 <article class="tier-card featured">
-                    <span class="tier-badge">Experiență completă</span>
+                    <span class="tier-badge" data-i18n="ck_res_badge">Experiență completă</span>
                     <h3>Reserve</h3>
-                    <div class="quota-pill">150 credite AI / lună</div>
+                    <div class="quota-pill" data-i18n="ck_res_quota">150 credite AI / lună</div>
                     <ul class="feature-list">
-                        <li>150 credite AI lunare (se resetează la fiecare ciclu)</li>
-                        <li>Ideal pentru scanări frecvente și recomandări Vesper AI</li>
-                        <li>Creare manuala a rastelelor cu widget de temperatura setat individual per rastel</li>
-                        <li>Toate funcționalitățile din nivelul Essentials</li>
+                        <li data-i18n="ck_res_f1">150 credite AI lunare (se resetează la fiecare ciclu)</li>
+                        <li data-i18n="ck_res_f2">Ideal pentru scanări frecvente și recomandări Vesper AI</li>
+                        <li data-i18n="ck_res_f3">Creare manuală a rastelelor cu temperatură setată individual per rastel</li>
+                        <li data-i18n="ck_res_f4">Toate funcționalitățile din nivelul Essentials</li>
                     </ul>
                 </article>
             </div>
 
             <!-- Extra Packs & Consumption Logic -->
             <div class="info-panel">
-                <h4>🔋 Pachete suplimentare de credite (Top-up) &amp; Ordinea de consum</h4>
+                <h4 data-i18n="ck_topup_title">🔋 Pachete suplimentare de credite (Top-up) &amp; Ordinea de consum</h4>
                 <ul>
-                    <li><strong>Opțiuni disponibile:</strong> Pachet de <strong>10 credite AI</strong> sau pachet de <strong>30 credite AI</strong>.</li>
-                    <li><strong>Nu expiră niciodată:</strong> Spre deosebire de alocarea lunară (15 sau 150 credite) care se resetează la începutul fiecărui ciclu nou, creditele achiziționate prin pachete suplimentare rămân valabile pe termen nelimitat.</li>
-                    <li><strong>Se consumă ultimele:</strong> Sistemul utilizează întotdeauna mai întâi creditele lunare (și bonusul de înregistrare), iar creditele din pachetele achiziționate sunt consumate doar după epuizarea acestora.</li>
+                    <li data-i18n="ck_topup_1"><strong>Opțiuni disponibile:</strong> Pachet de <strong>10 credite AI</strong> sau pachet de <strong>30 credite AI</strong>.</li>
+                    <li data-i18n="ck_topup_2"><strong>Nu expiră niciodată:</strong> Spre deosebire de alocarea lunară (15 sau 150 credite) care se resetează la începutul fiecărui ciclu nou, creditele achiziționate prin pachete suplimentare rămân valabile pe termen nelimitat.</li>
+                    <li data-i18n="ck_topup_3"><strong>Se consumă ultimele:</strong> Sistemul utilizează întotdeauna mai întâi creditele lunare (și bonusul de înregistrare), iar creditele din pachetele achiziționate sunt consumate doar după epuizarea acestora.</li>
                 </ul>
             </div>
 
             <div class="actions-split">
                 <div class="info-panel">
-                    <h4>⚡ Consumă 1 credit AI / acțiune</h4>
+                    <h4 data-i18n="ck_paid_title">⚡ Consumă 1 credit AI / acțiune</h4>
                     <ul>
-                        <li>Scanarea OCR a unei etichete de vin</li>
-                        <li>Recomandare culinară (food pairing) cu Vesper AI</li>
-                        <li>Generarea profilului gustativ avansat cu Vesper AI</li>
+                        <li data-i18n="ck_paid_1">Scanarea OCR a unei etichete de vin</li>
+                        <li data-i18n="ck_paid_2">Recomandare culinară (food pairing) cu Vesper AI</li>
+                        <li data-i18n="ck_paid_3">Generarea profilului gustativ avansat cu Vesper AI</li>
                     </ul>
                 </div>
                 <div class="info-panel">
-                    <h4>✅ Gratuit (0 credite AI)</h4>
+                    <h4 data-i18n="ck_free_title">✅ Gratuit (0 credite AI)</h4>
                     <ul>
-                        <li><strong>Adăugarea, editarea sau consumul manual</strong> al sticlelor din cramă</li>
-                        <li>Consultarea istoricului de consum și a profilului gustativ statistic</li>
-                        <li>Crearea si gestiunea manuala a rastelelor</li>
-                        <li>Sincronizarea achizițiilor de vinuri către aplicatia Arcaris</li>
+                        <li data-i18n="ck_free_1"><strong>Adăugarea, editarea sau consumul manual</strong> al sticlelor din cramă</li>
+                        <li data-i18n="ck_free_2">Consultarea istoricului de consum și a profilului gustativ statistic</li>
+                        <li data-i18n="ck_free_3">Crearea și gestiunea manuală a rastelelor</li>
+                        <li data-i18n="ck_free_4">Sincronizarea achizițiilor de vinuri către aplicația Arcaris</li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== Arcaris ==================== -->
-        <section id="Arcaris-plans" class="app-section">
+        <!-- ==================== ARCARIS ==================== -->
+        <section id="arcaris-plans" class="app-section">
             <div class="app-section-header">
-                <img src="Arcaris-icon.png" alt="Arcaris">
+                <img src="arcaris-icon.png" alt="Arcaris">
                 <div>
                     <h2>Arcaris</h2>
-                    <span>Sistem bazat pe sesiuni de conversație și mesaje cu Arcaris AI</span>
+                    <span data-i18n="ar_tagline">Sistem bazat pe sesiuni de conversație și mesaje cu Arcaris AI</span>
                 </div>
             </div>
 
-            <p style="color: var(--text-secondary); font-size: 0.93rem; margin-top: 14px;">
+            <p style="color: var(--text-secondary); font-size: 0.93rem; margin-top: 14px;" data-i18n="ar_intro">
                 Pentru securitatea și sincronizarea datelor financiare, Arcaris necesită autentificarea într-un cont (nu există mod anonim) și nu utilizează pachete suplimentare de credite.
             </p>
 
@@ -328,49 +379,202 @@
                 <article class="tier-card">
                     <span class="tier-badge neutral">Freemium</span>
                     <h3>Explorer</h3>
-                    <div class="quota-pill">5 chat-uri / lună &bull; max. 3 mesaje / chat</div>
+                    <div class="quota-pill" data-i18n="ar_exp_quota">5 chat-uri / lună &bull; max. 3 mesaje / chat</div>
                     <ul class="feature-list">
-                        <li>Dashboard complet de lichidități și urmărire orizonturi</li>
-                        <li>Modul Cashflow: venituri multiple, cont curent, carduri de credit, orizonturi (obiective personale) și arhivă</li>
-                        <li>Sincronizare automată a achizițiilor din CellarKeep</li>
-                        <li>5 sesiuni lunare Arcaris AI (până la 3 mesaje per sesiune)</li>
-                        <li>Analize detaliate de cashflow și scenarii financiare extinse cu Arcaris AI</li>
+                        <li data-i18n="ar_exp_f1">Dashboard complet de lichidități și urmărire orizonturi</li>
+                        <li data-i18n="ar_exp_f2">Modul Cashflow: venituri multiple, cont curent, carduri de credit, orizonturi (obiective personale) și arhivă</li>
+                        <li data-i18n="ar_exp_f3">Sincronizare automată a achizițiilor din CellarKeep</li>
+                        <li data-i18n="ar_exp_f4">5 sesiuni lunare Arcaris AI (până la 3 mesaje per sesiune)</li>
                     </ul>
                 </article>
 
                 <!-- Arcaris PRO -->
                 <article class="tier-card featured">
-                    <span class="tier-badge">Avansat</span>
+                    <span class="tier-badge" data-i18n="ar_pro_badge">Avansat</span>
                     <h3>Arcaris PRO</h3>
-                    <div class="quota-pill">30 chat-uri / lună &bull; max. 5 mesaje / chat</div>
+                    <div class="quota-pill" data-i18n="ar_pro_quota">30 chat-uri / lună &bull; max. 5 mesaje / chat</div>
                     <ul class="feature-list">
-                        <li>30 sesiuni lunare Arcaris AI (până la 5 mesaje per sesiune)</li>
-                        <li>Toate funcționalitățile din planul Explorer</li>
+                        <li data-i18n="ar_pro_f1">30 sesiuni lunare Arcaris AI (până la 5 mesaje per sesiune)</li>
+                        <li data-i18n="ar_pro_f2">Analize detaliate de cashflow și scenarii financiare extinse cu Arcaris AI</li>
+                        <li data-i18n="ar_pro_f3">Toate funcționalitățile din planul Explorer</li>
                     </ul>
                 </article>
             </div>
-            
+
             <div class="actions-split">
                 <div class="info-panel">
-                    <h4>⚡ Consumă 1 credit AI / acțiune</h4>
+                    <h4 data-i18n="ar_paid_title">⚡ Consumă 1 sesiune AI din cota lunară</h4>
                     <ul>
-                        <li>Interogare Arcaris AI (fiecare sesiune consuma 1 credit)</li>
-                        <li>Evaluare Orizonturi (Obiectiv personal) cu ajutorul Arcaris AI</li>
+                        <li data-i18n="ar_paid_1">Inițierea unei sesiuni de conversație cu Arcaris AI</li>
+                        <li data-i18n="ar_paid_2">Evaluarea Orizonturilor (obiective personale) cu ajutorul Arcaris AI</li>
                     </ul>
                 </div>
                 <div class="info-panel">
-                    <h4>✅ Ce este complet gratuit (fără consum de sesiuni AI)</h4>
+                    <h4 data-i18n="ar_free_title">✅ Ce este complet gratuit (fără consum de sesiuni AI)</h4>
                     <ul>
-                        <li><strong>Administrarea manuală completă</strong> a veniturilor, contului curent, cardurilor de credit, cheltuielilor, arhivei și obiectivelor („Orizonturi”).</li>
-                        <li>Vizualizarea Dashboard-ului de lichidități și recepționarea automată a cheltuielilor sincronizate din aplicatia CellarKeep.</li>
+                        <li data-i18n="ar_free_1"><strong>Administrarea manuală completă</strong> a veniturilor, contului curent, cardurilor de credit, cheltuielilor, arhivei și obiectivelor („Orizonturi”).</li>
+                        <li data-i18n="ar_free_2">Vizualizarea Dashboard-ului de lichidități, a rezumatului Arcaris Insight și recepționarea automată a cheltuielilor sincronizate din CellarKeep.</li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <p class="data-guarantee">
+        <p class="data-guarantee" data-i18n="data_guarantee">
             Datele tale îți aparțin întotdeauna: indiferent de planul utilizat sau dacă atingi limita lunară AI, poți continua oricând administrarea manuală a cramei și a bugetului fără pierderea datelor.
         </p>
     </div>
+
+    <script>
+        const translations = {
+            ro: {
+                back_home: "&larr; Înapoi la Nodus Shift",
+                page_title: "Planuri de utilizare &amp; Credite AI",
+                page_subtitle: "Fiecare aplicație din ecosistemul Nodus Shift are un mecanism transparent de alocare a resurselor AI, adaptat specificului său. Funcțiile de administrare manuală rămân disponibile fără restricții.",
+                testing_banner: "<strong>Status curent (Closed Testing / Early Access):</strong> În perioada de testare închisă, abonamentele comerciale și achizițiile din aplicație nu sunt încă activate. Utilizatorii primesc acces promoțional gratuit pentru a testa funcționalitățile aplicațiilor.",
+                jump_ck: "🍷 CellarKeep — Planuri &amp; Credite",
+                jump_ar: "📊 Arcaris — Planuri &amp; Sesiuni Arcaris AI",
+                ck_tagline: "Sistem bazat pe credite AI per acțiune + pachete extra fără expirare",
+                ck_anon_badge: "Fără cont",
+                ck_anon_title: "Mod Anonim",
+                ck_anon_quota: "1 credit AI / lună",
+                ck_anon_f1: "Testare rapidă fără crearea unui cont",
+                ck_anon_f2: "Administrare manuală locală a colecției",
+                ck_anon_f3: "1 acțiune Vesper AI / OCR inclusă lunar",
+                ck_ess_badge: "Cont înregistrat",
+                ck_ess_quota: "15 credite AI / lună (+15 bonus la înregistrare)",
+                ck_ess_f1: "<strong>+15 credite AI bonus</strong> la crearea contului",
+                ck_ess_f2: "15 credite AI lunare (se resetează la fiecare ciclu)",
+                ck_ess_f3: "Gestiune completă a cramei, istoricului și profilului gustativ statistic",
+                ck_ess_f4: "Creare manuală a rastelelor (până la 15 sloturi/rastel) și temperatură ambientală globală",
+                ck_ess_f5: "Sincronizare opțională către Arcaris",
+                ck_res_badge: "Experiență completă",
+                ck_res_quota: "150 credite AI / lună",
+                ck_res_f1: "150 credite AI lunare (se resetează la fiecare ciclu)",
+                ck_res_f2: "Ideal pentru scanări frecvente și recomandări Vesper AI",
+                ck_res_f3: "Creare manuală a rastelelor cu temperatură setată individual per rastel",
+                ck_res_f4: "Toate funcționalitățile din nivelul Essentials",
+                ck_topup_title: "🔋 Pachete suplimentare de credite (Top-up) &amp; Ordinea de consum",
+                ck_topup_1: "<strong>Opțiuni disponibile:</strong> Pachet de <strong>10 credite AI</strong> sau pachet de <strong>30 credite AI</strong>.",
+                ck_topup_2: "<strong>Nu expiră niciodată:</strong> Spre deosebire de alocarea lunară (15 sau 150 credite) care se resetează la începutul fiecărui ciclu nou, creditele achiziționate prin pachete suplimentare rămân valabile pe termen nelimitat.",
+                ck_topup_3: "<strong>Se consumă ultimele:</strong> Sistemul utilizează întotdeauna mai întâi creditele lunare (și bonusul de înregistrare), iar creditele din pachetele achiziționate sunt consumate doar după epuizarea acestora.",
+                ck_paid_title: "⚡ Consumă 1 credit AI / acțiune",
+                ck_paid_1: "Scanarea OCR a unei etichete de vin",
+                ck_paid_2: "Recomandare culinară (food pairing) cu Vesper AI",
+                ck_paid_3: "Generarea profilului gustativ avansat cu Vesper AI",
+                ck_free_title: "✅ Gratuit (0 credite AI)",
+                ck_free_1: "<strong>Adăugarea, editarea sau consumul manual</strong> al sticlelor din cramă",
+                ck_free_2: "Consultarea istoricului de consum și a profilului gustativ statistic",
+                ck_free_3: "Crearea și gestiunea manuală a rastelelor",
+                ck_free_4: "Sincronizarea achizițiilor de vinuri către aplicația Arcaris",
+                ar_tagline: "Sistem bazat pe sesiuni de conversație și mesaje cu Arcaris AI",
+                ar_intro: "Pentru securitatea și sincronizarea datelor financiare, Arcaris necesită autentificarea într-un cont (nu există mod anonim) și nu utilizează pachete suplimentare de credite.",
+                ar_exp_quota: "5 chat-uri / lună &bull; max. 3 mesaje / chat",
+                ar_exp_f1: "Dashboard complet de lichidități și urmărire orizonturi",
+                ar_exp_f2: "Modul Cashflow: venituri multiple, cont curent, carduri de credit, orizonturi (obiective personale) și arhivă",
+                ar_exp_f3: "Sincronizare automată a achizițiilor din CellarKeep",
+                ar_exp_f4: "5 sesiuni lunare Arcaris AI (până la 3 mesaje per sesiune)",
+                ar_pro_badge: "Avansat",
+                ar_pro_quota: "30 chat-uri / lună &bull; max. 5 mesaje / chat",
+                ar_pro_f1: "30 sesiuni lunare Arcaris AI (până la 5 mesaje per sesiune)",
+                ar_pro_f2: "Analize detaliate de cashflow și scenarii financiare extinse cu Arcaris AI",
+                ar_pro_f3: "Toate funcționalitățile din planul Explorer",
+                ar_paid_title: "⚡ Consumă 1 sesiune AI din cota lunară",
+                ar_paid_1: "Inițierea unei sesiuni de conversație cu Arcaris AI",
+                ar_paid_2: "Evaluarea Orizonturilor (obiective personale) cu ajutorul Arcaris AI",
+                ar_free_title: "✅ Ce este complet gratuit (fără consum de sesiuni AI)",
+                ar_free_1: "<strong>Administrarea manuală completă</strong> a veniturilor, contului curent, cardurilor de credit, cheltuielilor, arhivei și obiectivelor („Orizonturi”).",
+                ar_free_2: "Vizualizarea Dashboard-ului de lichidități, a rezumatului Arcaris Insight și recepționarea automată a cheltuielilor sincronizate din CellarKeep.",
+                data_guarantee: "Datele tale îți aparțin întotdeauna: indiferent de planul utilizat sau dacă atingi limita lunară AI, poți continua oricând administrarea manuală a cramei și a bugetului fără pierderea datelor."
+            },
+            en: {
+                back_home: "&larr; Back to Nodus Shift",
+                page_title: "Usage Plans &amp; AI Credits",
+                page_subtitle: "Each application in the Nodus Shift ecosystem features a transparent AI resource allocation model tailored to its purpose. Manual management features remain available without restrictions.",
+                testing_banner: "<strong>Current Status (Closed Testing / Early Access):</strong> During closed testing, commercial subscriptions and in-app purchases are not yet active. Users receive complimentary promotional access to test app features.",
+                jump_ck: "🍷 CellarKeep — Plans &amp; Credits",
+                jump_ar: "📊 Arcaris — Plans &amp; Arcaris AI Sessions",
+                ck_tagline: "Per-action AI credit system + non-expiring top-up packs",
+                ck_anon_badge: "No account",
+                ck_anon_title: "Anonymous Mode",
+                ck_anon_quota: "1 AI credit / month",
+                ck_anon_f1: "Quick testing without creating an account",
+                ck_anon_f2: "Local manual cellar management",
+                ck_anon_f3: "1 Vesper AI / OCR action included monthly",
+                ck_ess_badge: "Registered account",
+                ck_ess_quota: "15 AI credits / month (+15 sign-up bonus)",
+                ck_ess_f1: "<strong>+15 bonus AI credits</strong> upon account creation",
+                ck_ess_f2: "15 monthly AI credits (reset each billing cycle)",
+                ck_ess_f3: "Full cellar management, consumption history, and statistical taste profile",
+                ck_ess_f4: "Manual rack creation (up to 15 slots/rack) and global ambient storage temperature",
+                ck_ess_f5: "Optional purchase synchronization to Arcaris",
+                ck_res_badge: "Full experience",
+                ck_res_quota: "150 AI credits / month",
+                ck_res_f1: "150 monthly AI credits (reset each billing cycle)",
+                ck_res_f2: "Ideal for frequent label scans and Vesper AI recommendations",
+                ck_res_f3: "Manual rack creation with individual temperature control per rack",
+                ck_res_f4: "All features included in Essentials",
+                ck_topup_title: "🔋 Extra Credit Packs (Top-up) &amp; Consumption Order",
+                ck_topup_1: "<strong>Available options:</strong> <strong>10 AI credits</strong> pack or <strong>30 AI credits</strong> pack.",
+                ck_topup_2: "<strong>Never expire:</strong> Unlike monthly allocations (15 or 150 credits) that reset at the start of each cycle, purchased top-up credits remain valid indefinitely.",
+                ck_topup_3: "<strong>Consumed last:</strong> The system always uses monthly credits (and your sign-up bonus) first; purchased top-up credits are used only after monthly credits are depleted.",
+                ck_paid_title: "⚡ Uses 1 AI credit / action",
+                ck_paid_1: "OCR scanning of a wine label",
+                ck_paid_2: "Food pairing recommendation with Vesper AI",
+                ck_paid_3: "Generating an advanced palate profile with Vesper AI",
+                ck_free_title: "✅ Free (0 AI credits)",
+                ck_free_1: "<strong>Manual adding, editing, or logging consumption</strong> of bottles in your cellar",
+                ck_free_2: "Viewing consumption history and statistical taste profile",
+                ck_free_3: "Creating and managing virtual racks manually",
+                ck_free_4: "Syncing wine purchases to the Arcaris app",
+                ar_tagline: "Chat session and message-based system with Arcaris AI",
+                ar_intro: "For financial data security and synchronization, Arcaris requires signing into an account (no anonymous mode) and does not use top-up credit packs.",
+                ar_exp_quota: "5 chats / month &bull; max. 3 messages / chat",
+                ar_exp_f1: "Complete liquidity dashboard and horizon tracking",
+                ar_exp_f2: "Cashflow module: multiple income streams, checking account, credit cards, horizons (personal goals), and archive",
+                ar_exp_f3: "Automatic synchronization of purchases from CellarKeep",
+                ar_exp_f4: "5 monthly Arcaris AI sessions (up to 3 messages per session)",
+                ar_pro_badge: "Advanced",
+                ar_pro_quota: "30 chats / month &bull; max. 5 messages / chat",
+                ar_pro_f1: "30 monthly Arcaris AI sessions (up to 5 messages per session)",
+                ar_pro_f2: "Detailed cashflow analyses and extended financial scenarios with Arcaris AI",
+                ar_pro_f3: "All features included in the Explorer plan",
+                ar_paid_title: "⚡ Uses 1 AI session from your monthly quota",
+                ar_paid_1: "Starting a conversation session with Arcaris AI",
+                ar_paid_2: "Evaluating Horizons (personal goals) with Arcaris AI",
+                ar_free_title: "✅ Completely free (0 AI sessions used)",
+                ar_free_1: "<strong>Full manual management</strong> of income sources, checking accounts, credit cards, expenses, archives, and goals (\"Horizons\").",
+                ar_free_2: "Viewing the liquidity Dashboard, Arcaris Insight summary, and receiving synced expenses from CellarKeep.",
+                data_guarantee: "Your data always belongs to you: regardless of your plan or whether you reach your monthly AI limit, you can continue managing your cellar and budget manually without any data loss."
+            }
+        };
+
+        function setLanguage(lang) {
+            const targetLang = (lang === "en") ? "en" : "ro";
+            const dict = translations[targetLang];
+            document.documentElement.lang = targetLang;
+
+            document.querySelectorAll("[data-i18n]").forEach((el) => {
+                const key = el.getAttribute("data-i18n");
+                if (dict[key]) {
+                    el.innerHTML = dict[key];
+                }
+            });
+
+            document.querySelectorAll(".lang-btn").forEach((btn) => {
+                btn.classList.toggle("active", btn.getAttribute("data-lang") === targetLang);
+            });
+
+            localStorage.setItem("nodus_lang", targetLang);
+        }
+
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+            btn.addEventListener("click", () => setLanguage(btn.getAttribute("data-lang")));
+        });
+
+        const savedLang = localStorage.getItem("nodus_lang") || "ro";
+        if (savedLang !== "ro") {
+            setLanguage(savedLang);
+        }
+    </script>
 </body>
 </html>
