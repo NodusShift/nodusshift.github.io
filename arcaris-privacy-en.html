@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — Arcaris | Nodus Shift</title>
+    <link rel="icon" type="image/png" href="nodus-logo.png">
+    <style>
+        :root {
+            --bg-primary: #0f1115;
+            --bg-secondary: #171a21;
+            --bg-card: #1e222b;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --accent-primary: #8b5cf6;
+            --border-color: #2d333f;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+        .container { max-width: 820px; margin: 0 auto; padding: 40px 24px 80px; }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            gap: 12px;
+        }
+        .back-link {
+            color: var(--accent-primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .lang-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            padding: 4px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+        }
+        .lang-link:hover {
+            color: var(--text-primary);
+            border-color: var(--accent-primary);
+        }
+        .doc-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 36px;
+        }
+        .short-version {
+            background-color: var(--bg-secondary);
+            border-left: 3px solid var(--accent-primary);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 28px;
+            font-size: 0.93rem;
+            color: #e5e7eb;
+        }
+        h1 { font-size: 1.85rem; margin-bottom: 8px; }
+        .meta { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 24px; }
+        h2 { font-size: 1.2rem; margin: 28px 0 10px; color: #e5e7eb; }
+        p, li { color: #d1d5db; font-size: 0.95rem; margin-bottom: 12px; }
+        ul { padding-left: 22px; margin-bottom: 16px; }
+        a { color: #a78bfa; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-nav">
+            <a href="index.html" class="back-link">&larr; Back to Nodus Shift</a>
+            <a href="arcaris-privacy.html" class="lang-link">Citește în Română</a>
+        </div>
+        <div class="doc-card">
+            <h1>Privacy Policy — Arcaris</h1>
+            <p class="meta">Last updated: December 2026 &bull; Developed by Nodus Shift</p>
+
+            <div class="short-version">
+                <strong>In short:</strong> Your financial data belongs exclusively to you. We never ask for banking passwords or card numbers, we never sell data, we show no ads, and everything is stored encrypted within the European Union.
+            </div>
+
+            <p>
+                This Privacy Policy describes how the <strong>Arcaris</strong> mobile application (the "App"), operated by <strong>Nodus Shift</strong>, collects, processes, and protects your personal data in accordance with the General Data Protection Regulation (GDPR — EU Regulation 2016/679).
+            </p>
+
+            <h2>1. Data We Collect</h2>
+            <ul>
+                <li><strong>Account and authentication data:</strong> Your email address, display name, and unique user identifier (<code>user_id</code>) obtained when signing in via Google OAuth or email.</li>
+                <li><strong>Manually entered financial planning data:</strong> Records you voluntarily enter regarding income sources, checking account reference balances, credit card limits and statements, expenses across budget cycles, historical archives, and financial goals ("Horizons").</li>
+                <li><strong>Arcaris AI and support interactions:</strong> Summarized financial context required to generate <em>Arcaris Insight</em> summaries and messages submitted through the in-app support module.</li>
+                <li><strong>Minimal technical data:</strong> Device language preference and session tokens required to maintain authentication.</li>
+            </ul>
+
+            <h2>2. Data We Do NOT Collect</h2>
+            <ul>
+                <li><strong>No sensitive banking credentials:</strong> Arcaris does <strong>not</strong> request or store online banking credentials (usernames/passwords), full payment card numbers (PAN), CVV codes, or PINs.</li>
+                <li>We do not use advertising SDKs or data brokers, and we never sell or rent your financial data.</li>
+                <li>We do not collect GPS location, contacts lists, or personal messages.</li>
+            </ul>
+
+            <h2>3. Purpose and Legal Basis (GDPR Art. 6)</h2>
+            <ul>
+                <li><strong>Providing the App (Performance of a contract — Art. 6(1)(b)):</strong> Displaying the liquidity dashboard, managing cashflow, credit cards, financial goals (Horizons), and generating Arcaris Insight summaries.</li>
+                <li><strong>CellarKeep Synchronization (Consent / Performance of a contract):</strong> Optional import of wine purchase expenses recorded in <strong>CellarKeep</strong> under the same <code>user_id</code>.</li>
+                <li><strong>Security and technical support (Legitimate interest — Art. 6(1)(f)):</strong> Protecting account integrity and resolving user support requests.</li>
+            </ul>
+
+            <h2>4. Data Storage and Third-Party Processors</h2>
+            <ul>
+                <li><strong>Supabase (European Union):</strong> Database and authentication services are hosted in the EU, protected by encryption in transit (HTTPS/TLS) and strict per-user isolation policies (Row Level Security).</li>
+                <li><strong>Google (Google OAuth &amp; Google Gemini API):</strong> Account authentication and generation of <em>Arcaris Insight</em> analyses. Summarized prompts sent to the AI API do not include your name or email address and are <strong>never used to train public AI models</strong>.</li>
+            </ul>
+
+            <h2>5. Data Retention and Deletion</h2>
+            <p>
+                You may edit, archive, or delete your financial entries at any time within the App. Deleting your account permanently removes all associated personal and financial data. You can request account deletion directly from the App settings or by emailing <a href="mailto:nodus.shift@gmail.com">nodus.shift@gmail.com</a> (processed within 30 days).
+            </p>
+
+            <h2>6. Your Rights (GDPR)</h2>
+            <p>
+                You have the right to access, rectify, port, restrict, object to, and erase your personal data ("right to be forgotten"). You also have the right to lodge a complaint with the <strong>National Supervisory Authority for Personal Data Processing (ANSPDCP)</strong> in Romania (<a href="https://www.dataprotection.ro" target="_blank" rel="noopener">dataprotection.ro</a>).
+            </p>
+
+            <h2>7. Contact</h2>
+            <p>
+                For privacy-related questions, contact us at <a href="mailto:nodus.shift@gmail.com">nodus.shift@gmail.com</a> or use the <em>Settings &rarr; Support &amp; Contact</em> section inside the App.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
