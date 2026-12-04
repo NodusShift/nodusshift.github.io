@@ -67,6 +67,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 16px;
         }
 
         .brand {
@@ -76,6 +77,7 @@
             font-weight: 700;
             font-size: 1.25rem;
             letter-spacing: -0.02em;
+            flex-shrink: 0;
         }
 
         .brand-logo {
@@ -83,6 +85,12 @@
             height: 30px;
             border-radius: 8px;
             object-fit: cover;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
         }
 
         .nav-links {
@@ -96,18 +104,20 @@
         .nav-links a:hover {
             color: var(--text-primary);
         }
-        /* Toggle RO | EN integrat în .nav-links */
+
+        /* Toggle RO | EN */
         .lang-switch {
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            padding: 4px 10px;
+            padding: 5px 10px;
             border-radius: 999px;
             background-color: rgba(255, 255, 255, 0.04);
             border: 1px solid var(--border-color);
             font-size: 0.8rem;
             font-weight: 600;
             line-height: 1;
+            flex-shrink: 0;
         }
 
         .lang-btn {
@@ -475,6 +485,38 @@
             text-align: center;
         }
 
+        /* Bloc etimologie */
+        .etymology-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+            padding: 1.15rem 1.35rem;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-left: 3px solid var(--accent-primary);
+        }
+
+        .etymology-box .icon {
+            font-size: 1.15rem;
+            line-height: 1.5;
+            flex-shrink: 0;
+        }
+
+        .etymology-box h3 {
+            margin: 0 0 0.35rem 0;
+            font-size: 0.98rem;
+            font-weight: 600;
+        }
+
+        .etymology-box p {
+            margin: 0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
         /* AI Disclaimer */
         .ai-disclaimer {
             background-color: rgba(245, 158, 11, 0.06);
@@ -492,6 +534,7 @@
         .ai-disclaimer span.icon {
             font-size: 1.1rem;
             line-height: 1.4;
+            flex-shrink: 0;
         }
 
         /* Badge Google Play (Closed Testing) */
@@ -609,7 +652,7 @@
             margin: 0;
         }
 
-        /* Lightbox Fullscreen pentru mărire captură */
+        /* Lightbox Fullscreen */
         .zoom-overlay {
             display: none;
             position: fixed;
@@ -632,39 +675,7 @@
             border-radius: 12px;
             box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
         }
-        
-        /* Bloc etimologie */
-        .etymology-box {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.85rem;
-            padding: 1.15rem 1.35rem;
-            margin: 1.5rem 0;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-left: 3px solid #6366f1;
-        }
-        
-        .etymology-box .icon {
-            font-size: 1.15rem;
-            line-height: 1.5;
-            flex-shrink: 0;
-        }
-        
-        .etymology-box h3 {
-            margin: 0 0 0.35rem 0;
-            font-size: 0.98rem;
-            font-weight: 600;
-        }
-        
-        .etymology-box p {
-            margin: 0;
-            font-size: 0.9rem;
-            line-height: 1.6;
-            color: var(--text-secondary, #9ca3af);
-        }
-        
+
         /* Footer */
         footer {
             margin-top: auto;
@@ -708,41 +719,45 @@
 </head>
 <body>
 
-<header>
+    <header>
         <div class="container nav-wrapper">
             <a href="index.html" class="brand">
                 <img src="logo.png" alt="Nodus Shift" class="brand-logo">
                 <span>Nodus Shift</span>
             </a>
 
-            <nav class="nav-links">
-                <a href="#apps" data-i18n="nav_apps">Aplicații</a>
-                <a href="plans.html" data-i18n="nav_plans">Planuri</a>
-                
+            <div class="nav-right">
+                <nav class="nav-links">
+                    <a href="#aplicatii" data-i18n="nav_apps">Aplicații</a>
+                    <a href="plans.html" data-i18n="nav_plans">Planuri</a>
+                    <a href="#ecosistem" data-i18n="nav_ecosystem">Ecosistem</a>
+                    <a href="#contact" data-i18n="nav_contact">Contact</a>
+                </nav>
+
                 <div class="lang-switch" role="group" aria-label="Language selector">
                     <button type="button" class="lang-btn active" data-lang="ro">RO</button>
                     <span class="lang-sep">|</span>
                     <button type="button" class="lang-btn" data-lang="en">EN</button>
                 </div>
-            </nav>
+            </div>
         </div>
     </header>
 
     <main class="container">
         <!-- Hero -->
         <section class="hero">
-            <span class="badge">Nodus Shift — Redefinim conexiunile</span>
-            <h1>Aplicații mobile inteligente, construite pentru claritate.</h1>
-            <p>
+            <span class="badge" data-i18n="hero_badge">Nodus Shift — Redefinim conexiunile</span>
+            <h1 data-i18n="hero_title">Aplicații mobile inteligente, construite pentru claritate.</h1>
+            <p data-i18n="hero_subtitle">
                 Dezvoltăm un ecosistem de produse software de nișă alimentate de inteligență artificială, proiectate să simplifice gestionarea colecțiilor personale și a bugetului de zi cu zi.
             </p>
         </section>
 
         <!-- Products -->
         <section id="aplicatii">
-            <h2 class="section-title">Portofoliu Aplicații</h2>
+            <h2 class="section-title" data-i18n="portfolio_title">Portofoliu Aplicații</h2>
             <div class="products-grid">
-                
+
                 <!-- CellarKeep Card -->
                 <article class="card">
                     <div>
@@ -750,33 +765,33 @@
                             <div class="app-icon">
                                 <img src="cellarkeep-icon.png" alt="CellarKeep">
                             </div>
-                            <span class="status-tag upcoming">In Dezvoltare</span>
+                            <span class="status-tag upcoming" data-i18n="status_dev">În Dezvoltare</span>
                         </div>
                         <h3>CellarKeep</h3>
-                        <p>
+                        <p data-i18n="ck_desc">
                             Asistentul tău digital pentru managementul cramei personale și al rastelelor de vinuri, asistat de somelierul AI Vesper.
                         </p>
                         <ul class="feature-list">
-                            <li>Scanare OCR a etichetelor și inventariere vizuală pe rastele</li>
-                            <li>Ferestre optime de maturare recalculate dinamic în funcție de temperatura ambientală setată de tine</li>
-                            <li>Istoric de consum și profil gustativ personal evolutiv</li>
-                            <li>Analiză gustativă avansată și food pairing cu Vesper AI</li>
+                            <li data-i18n="ck_f1">Scanare OCR a etichetelor și inventariere vizuală pe rastele</li>
+                            <li data-i18n="ck_f2">Ferestre optime de maturare recalculate dinamic în funcție de temperatura ambientală setată de tine</li>
+                            <li data-i18n="ck_f3">Istoric de consum și profil gustativ personal evolutiv</li>
+                            <li data-i18n="ck_f4">Analiză gustativă avansată și food pairing cu Vesper AI</li>
                         </ul>
                     </div>
                     <div class="card-actions" id="legal">
-                        <button type="button" class="btn-preview" onclick="openPreview('cellarkeep')">
+                        <button type="button" class="btn-preview" onclick="openPreview('cellarkeep')" data-i18n="btn_preview">
                             📱 Prezentare aplicație
                         </button>
                         <div class="card-links">
-                            <a href="cellarkeep-privacy.html" class="btn-link">Privacy Policy</a>
-                            <a href="cellarkeep-terms.html" class="btn-link">Terms &amp; Conditions</a>
+                            <a href="cellarkeep-privacy.html" data-href-ro="cellarkeep-privacy.html" data-href-en="cellarkeep-privacy-en.html" class="btn-link">Privacy Policy</a>
+                            <a href="cellarkeep-terms.html" data-href-ro="cellarkeep-terms.html" data-href-en="cellarkeep-terms-en.html" class="btn-link">Terms &amp; Conditions</a>
                         </div>
                     </div>
                     <span class="play-badge-disabled" title="Disponibil momentan în sesiune închisă de testare">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/>
+                            <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/>
                         </svg>
-                        În curând pe Google Play (Closed Testing)
+                        <span data-i18n="play_badge">În curând pe Google Play (Closed Testing)</span>
                     </span>
                 </article>
 
@@ -787,112 +802,322 @@
                             <div class="app-icon">
                                 <img src="arcaris-icon.png" alt="Arcaris">
                             </div>
-                            <span class="status-tag upcoming">În Dezvoltare</span>
+                            <span class="status-tag upcoming" data-i18n="status_dev">În Dezvoltare</span>
                         </div>
                         <h3>Arcaris</h3>
-                        <p>
+                        <p data-i18n="ar_desc">
                             Aplicație inteligentă de control al lichidităților, cashflow-ului și obiectivelor financiare, asistată de Arcaris AI.
                         </p>
                         <ul class="feature-list">
-                            <li>Vizibilitate clară asupra lichidităților și orizonturilor financiare</li>
-                            <li>Cashflow complet: venituri multiple, cont curent, carduri de credit și arhivă</li>
-                            <li>Rezumat executiv proactiv prin Arcaris Insight</li>
-                            <li>Sincronizare automată a achizițiilor din CellarKeep</li>
+                            <li data-i18n="ar_f1">Vizibilitate clară asupra lichidităților și orizonturilor financiare</li>
+                            <li data-i18n="ar_f2">Cashflow complet: venituri multiple, cont curent, carduri de credit și arhivă</li>
+                            <li data-i18n="ar_f3">Rezumat executiv proactiv prin Arcaris Insight</li>
+                            <li data-i18n="ar_f4">Sincronizare automată a achizițiilor din CellarKeep</li>
                         </ul>
                     </div>
                     <div class="card-actions">
-                        <button type="button" class="btn-preview" onclick="openPreview('Arcaris')">
+                        <button type="button" class="btn-preview" onclick="openPreview('arcaris')" data-i18n="btn_preview">
                             📱 Prezentare aplicație
                         </button>
                         <div class="card-links">
-                            <a href="arcaris-privacy.html" class="btn-link">Privacy Policy</a>
-                            <a href="arcaris-terms.html" class="btn-link">Terms &amp; Conditions</a>
+                            <a href="arcaris-privacy.html" data-href-ro="arcaris-privacy.html" data-href-en="arcaris-privacy-en.html" class="btn-link">Privacy Policy</a>
+                            <a href="arcaris-terms.html" data-href-ro="arcaris-terms.html" data-href-en="arcaris-terms-en.html" class="btn-link">Terms &amp; Conditions</a>
                         </div>
                     </div>
-                        <span class="play-badge-disabled" title="Disponibil momentan în sesiune închisă de testare">
+                    <span class="play-badge-disabled" title="Disponibil momentan în sesiune închisă de testare">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/>
+                            <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/>
                         </svg>
-                        În curând pe Google Play (Closed Testing)
+                        <span data-i18n="play_badge">În curând pe Google Play (Closed Testing)</span>
                     </span>
                 </article>
 
             </div>
         </section>
 
-        <!-- Lightbox pentru mărire captură la click -->
+        <!-- Ecosystem & Security Sync Section -->
+        <section id="ecosistem" class="ecosystem-section">
+            <div class="ecosystem-header">
+                <h2 data-i18n="eco_title">Ecosistem Conectat: CellarKeep ↔ Arcaris</h2>
+                <span class="ecosystem-badge" data-i18n="eco_badge">Sincronizare Securizată</span>
+            </div>
+            <p class="ecosystem-intro" data-i18n="eco_intro">
+                Aplicațiile Nodus Shift pot funcționa independent sau conectate între ele. Când înregistrezi o sticlă nouă cu preț în <strong>CellarKeep</strong>, valoarea achiziției poate fi sincronizată automat în ciclul bugetar curent din <strong>Arcaris</strong> — fără să introduci datele de două ori.
+            </p>
+            <div class="sync-grid">
+                <div class="sync-item">
+                    <h4 data-i18n="eco_s1_title">🔐 Izolare strictă pe User ID</h4>
+                    <p data-i18n="eco_s1_text">
+                        Conexiunea se realizează exclusiv între conturile aceluiași utilizator autentificat, pe baza unui <code>user_id</code> unic și a politicilor de securitate la nivel de rând (Row Level Security).
+                    </p>
+                </div>
+                <div class="sync-item">
+                    <h4 data-i18n="eco_s2_title">🛡️ Gateway Criptat (HTTPS / TLS)</h4>
+                    <p data-i18n="eco_s2_text">
+                        Transferul se face printr-un canal securizat server-to-server, transmițând strict metadatele tranzacției (sumă, dată, categorie), fără a expune restul datelor din cramă sau buget.
+                    </p>
+                </div>
+                <div class="sync-item">
+                    <h4 data-i18n="eco_s3_title">⚙️ Control Total al Utilizatorului</h4>
+                    <p data-i18n="eco_s3_text">
+                        Sincronizarea este opțională. Tu decizi dacă și când conectezi cele două aplicații, putând dezactiva oricând legătura direct din setări.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="contact-section">
+            <h2 data-i18n="contact_title">Suport &amp; Contact</h2>
+            <p class="contact-subtitle" data-i18n="contact_subtitle">
+                Ai nevoie de ajutor, vrei să propui o funcționalitate nouă pentru portofoliul Nodus Shift, CellarKeep / Arcaris sau dorești să soliciți ștergerea contului? Alege metoda cea mai comodă:
+            </p>
+            <div class="contact-methods">
+                <div class="contact-card">
+                    <div>
+                        <h3 data-i18n="contact_c1_title">💬 Direct din aplicație (In-App Chat)</h3>
+                        <p data-i18n="contact_c1_text">
+                            Cea mai rapidă metodă pentru utilizatorii activi. Deschide secțiunea <strong>Setări → Suport &amp; Contact</strong> din CellarKeep sau Arcaris pentru a ne scrie direct.
+                        </p>
+                    </div>
+                    <span class="inapp-pill" data-i18n="contact_c1_pill">Disponibil în meniul aplicației</span>
+                </div>
+                <div class="contact-card">
+                    <div>
+                        <h3 data-i18n="contact_c2_title">✉️ Suport prin Email</h3>
+                        <p data-i18n="contact_c2_text">
+                            Pentru întrebări generale, feedback detaliat sau solicitări oficiale privind confidențialitatea și ștergerea datelor contului.
+                        </p>
+                    </div>
+                    <a href="mailto:nodus.shift@gmail.com" class="email-btn">
+                        nodus.shift@gmail.com
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Etimologie Nodus Shift -->
+        <section class="etymology-box" aria-labelledby="etymology-title">
+            <span class="icon" aria-hidden="true">🏛️</span>
+            <div>
+                <h3 id="etymology-title" data-i18n="etymology_title">De unde vin numele?</h3>
+                <p data-i18n="etymology_text">
+                    Numele din ecosistemul <strong>Nodus Shift</strong> pornesc de la o rădăcină latină comună:
+                    <em>Nodus</em> (punct de conexiune) marchează tranziția de la date dispersate la claritate.
+                    <strong>Arcaris</strong> vine din latinescul <em>arca</em> (cufăr, trezorerie sigură) pentru bugetul personal,
+                    iar <strong>Vesper</strong> evocă liniștea serii în care deschizi o sticlă potrivită în <strong>CellarKeep</strong>.
+                </p>
+            </div>
+        </section>
+
+        <!-- AI Disclaimer -->
+        <aside class="ai-disclaimer" role="note">
+            <span class="icon" aria-hidden="true">ℹ️</span>
+            <div>
+                <strong data-i18n="disclaimer_title">Notă privind conținutul generat cu Inteligență Artificială:</strong>
+                <span data-i18n="disclaimer_text">Răspunsurile, recomandările enologice și de food pairing (Vesper AI), precum și analizele financiare (Arcaris AI) sunt generate automat pe baza modelelor AI și au caracter exclusiv informativ și orientativ. Acestea pot conține erori sau inexactități și nu reprezintă consultanță profesională; deciziile finale aparțin în totalitate utilizatorului.</span>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Preview Modal -->
+    <div id="previewModal" class="modal-backdrop" onclick="closePreviewOnBackdrop(event)">
+        <div class="modal-box">
+            <div class="modal-top">
+                <h3 id="modalTitle">Prezentare aplicație</h3>
+                <button type="button" class="modal-close" onclick="closePreview()" aria-label="Închide">&times;</button>
+            </div>
+            <div id="modalDesc" style="color: var(--text-secondary); font-size: 0.95rem;"></div>
+            <div id="modalShots" class="screenshots-placeholder"></div>
+        </div>
+    </div>
+
+    <!-- Lightbox pentru mărire captură la click -->
     <div id="zoomOverlay" class="zoom-overlay" onclick="closeZoom()">
         <img id="zoomImg" src="" alt="Captură mărită">
     </div>
 
+    <footer>
+        <div class="container footer-content">
+            <div data-i18n="footer_rights">
+                &copy; 2026 <strong>Nodus Shift</strong>. Toate drepturile rezervate.
+            </div>
+            <div class="footer-links">
+                <a href="plans.html" data-i18n="footer_plans">Planuri &amp; AI</a>
+                <a href="cellarkeep-privacy.html" data-href-ro="cellarkeep-privacy.html" data-href-en="cellarkeep-privacy-en.html">CellarKeep Privacy</a>
+                <a href="cellarkeep-terms.html" data-href-ro="cellarkeep-terms.html" data-href-en="cellarkeep-terms-en.html">CellarKeep Terms</a>
+                <a href="arcaris-privacy.html" data-href-ro="arcaris-privacy.html" data-href-en="arcaris-privacy-en.html">Arcaris Privacy</a>
+                <a href="arcaris-terms.html" data-href-ro="arcaris-terms.html" data-href-en="arcaris-terms-en.html">Arcaris Terms</a>
+            </div>
+        </div>
+    </footer>
+
     <script>
+        let currentLang = "ro";
+
         const appPreviews = {
-            cellarkeep: {
-                title: "CellarKeep — Cramă Digitală & Vesper AI",
-                desc: "Organizează-ți colecția de vinuri pe rastele virtuale, urmărește fiecare degustare și descoperă-ți preferințele reale.",
-                highlights: [
-                    "<strong>Istoric complet de consum:</strong> Păstrezi jurnalul sticlelor deschise, notele de degustare și evoluția colecției în timp.",
-                    "<strong>Profil gustativ personal:</strong> Statistici clare generate strict pe baza istoricului tău real (soiuri, regiuni, stiluri preferate).",
-                    "<strong>Profil gustativ avansat (Vesper AI):</strong> Somelierul AI analizează nuanțele din istoricul tău de consum pentru a-ți sugera sticle noi și asocieri culinare."
-                ],
-                slots: [
-                    {
-                        img: "screenshots/CK_add.png",
-                        title: "Adauga rapid vinul",
-                        caption: "Scanare OCR a etichetelor sau adaugare manuala."
-                    },
-                    {
-                        img: "screenshots/CK_cellar_view.png",
-                        title: "Crama personala",
-                        caption: "Colectia din crama personala, setarea temperaturii ambientale, lansarea istoricului."
-                    },
-                    {
-                        img: "screenshots/CK_racks.png",
-                        title: "Gestiune Rastele & Cramă",
-                        caption: "Vizualizezi rapid sticlele din colecție, poziționarea pe rastele și ferestrele optime de consum."
-                    },
-                     {
-                        img: "screenshots/CK_dashboard.png",
-                        title: "Dashboard",
-                        caption: "Statistici generale a cramei personale."
-                    },
-                    {
-                        img: "screenshots/CK_VesperAI.png",
-                        title: "Vesper AI Sommelier",
-                        caption: "Asociere culinara pe baza vinurilor din crama, sugestii de vinuri din crama pe baza preparatelor."
-                    },
-                ]
+            ro: {
+                cellarkeep: {
+                    title: "CellarKeep — Cramă Digitală & Vesper AI",
+                    desc: "Organizează-ți colecția de vinuri pe rastele virtuale, urmărește fiecare degustare și descoperă-ți preferințele reale.",
+                    highlights: [
+                        "<strong>Istoric complet de consum:</strong> Păstrezi jurnalul sticlelor deschise, notele de degustare și evoluția colecției în timp.",
+                        "<strong>Profil gustativ personal:</strong> Statistici clare generate strict pe baza istoricului tău real (soiuri, regiuni, stiluri preferate).",
+                        "<strong>Profil gustativ avansat (Vesper AI):</strong> Somelierul AI analizează nuanțele din istoricul tău de consum pentru a-ți sugera sticle noi și asocieri culinare."
+                    ],
+                    slots: [
+                        { img: "screenshots/CK_add.png", title: "Adaugă rapid vinul", caption: "Scanare OCR a etichetelor sau adăugare manuală." },
+                        { img: "screenshots/CK_cellar_view.png", title: "Crama personală", caption: "Colecția din crama personală, setarea temperaturii ambientale, lansarea istoricului." },
+                        { img: "screenshots/CK_racks.png", title: "Gestiune Rastele & Cramă", caption: "Vizualizezi rapid sticlele din colecție, poziționarea pe rastele și ferestrele optime de consum." },
+                        { img: "screenshots/CK_dashboard.png", title: "Dashboard", caption: "Statistici generale ale cramei personale." },
+                        { img: "screenshots/CK_VesperAI.png", title: "Vesper AI Sommelier", caption: "Asociere culinară pe baza vinurilor din cramă și sugestii de vinuri pentru preparate." }
+                    ]
+                },
+                arcaris: {
+                    title: "Arcaris — Lichidități, Cashflow & Arcaris AI",
+                    desc: "O imagine clară asupra banilor disponibili, a datoriilor pe carduri și a obiectivelor tale, fără zgomot vizual.",
+                    highlights: [
+                        "<strong>Dashboard orientat pe claritate:</strong> Vizibilitate instantă asupra lichidităților reale, urmărire neinvazivă a orizonturilor setate și <em>Arcaris Insight</em> — rezumatul inteligent care îți semnalează exact ce contează acum.",
+                        "<strong>Modul complet de Cashflow:</strong> Administrare flexibilă pentru surse multiple de venit, cont curent, gestiunea dedicată a cardurilor de credit, obiective (orizonturi) și arhivă istorică.",
+                        "<strong>Ecosistem conectat:</strong> Preia automat achizițiile de vinuri înregistrate în CellarKeep în ciclul bugetar curent."
+                    ],
+                    slots: [
+                        { img: "screenshots/V_dashboard_1.png", title: "Dashboard & Arcaris Insight", caption: "Soldul disponibil real, progresul obiectivelor și rezumatul AI cu aspectele financiare prioritare." },
+                        { img: "screenshots/V_dashboard_2.png", title: "Cashflow & Carduri de Credit", caption: "Control complet asupra veniturilor multiple, contului curent, rulajului pe carduri și cheltuielilor." },
+                        { img: "screenshots/v_3.png", title: "Orizonturi & Istoric", caption: "Urmărire neinvazivă a obiectivelor financiare și arhiva ciclurilor lunare anterioare." }
+                    ]
+                }
             },
-            Arcaris: {
-                title: "Arcaris — Lichidități, Cashflow & Arcaris AI",
-                desc: "O imagine clară asupra banilor disponibili, a datoriilor pe carduri și a obiectivelor tale, fără zgomot vizual.",
-                highlights: [
-                    "<strong>Dashboard orientat pe claritate:</strong> Vizibilitate instantă asupra lichidităților reale, urmărire neinvazivă a orizonturilor setate și <em>Arcaris Insight</em> — rezumatul inteligent care îți semnalează exact ce contează acum.",
-                    "<strong>Modul complet de Cashflow:</strong> Administrare flexibilă pentru surse multiple de venit, cont curent, gestiunea dedicată a cardurilor de credit, obiective (orizonturi) și arhivă istorică.",
-                    "<strong>Ecosistem conectat:</strong> Preia automat achizițiile de vinuri înregistrate în CellarKeep în ciclul bugetar curent."
-                ],
-                slots: [
-                    {
-                        img: "screenshots/V_dashboard_1.png",
-                        title: "Dashboard & Arcaris Insight",
-                        caption: "Soldul disponibil real, progresul obiectivelor și rezumatul AI cu aspectele financiare prioritare."
-                    },
-                    {
-                        img: "screenshots/V_dashboard_2.png",
-                        title: "Cashflow & Carduri de Credit",
-                        caption: "Control complet asupra veniturilor multiple, contului curent, rulajului pe carduri și cheltuielilor."
-                    },
-                    {
-                        img: "screenshots/v_3.png",
-                        title: "Orizonturi & Istoric",
-                        caption: "Urmărire neinvazivă a obiectivelor financiare și arhiva ciclurilor lunare anterioare."
-                    }
-                ]
+            en: {
+                cellarkeep: {
+                    title: "CellarKeep — Digital Wine Cellar & Vesper AI",
+                    desc: "Organize your wine collection across virtual racks, track every tasting, and uncover your true palate profile.",
+                    highlights: [
+                        "<strong>Complete consumption history:</strong> Keep a journal of opened bottles, tasting notes, and collection evolution over time.",
+                        "<strong>Personal taste profile:</strong> Clear statistics generated strictly from your real tasting history (varieties, regions, preferred styles).",
+                        "<strong>Advanced palate insights (Vesper AI):</strong> Your AI sommelier analyzes nuances in your history to recommend new bottles and food pairings."
+                    ],
+                    slots: [
+                        { img: "screenshots/CK_add.png", title: "Quick Wine Entry", caption: "OCR label scanning or manual bottle entry." },
+                        { img: "screenshots/CK_cellar_view.png", title: "Personal Cellar", caption: "Your cellar inventory, ambient storage temperature setup, and consumption log." },
+                        { img: "screenshots/CK_racks.png", title: "Racks & Cellar Management", caption: "Quickly inspect rack positions and optimal drinking windows." },
+                        { img: "screenshots/CK_dashboard.png", title: "Dashboard", caption: "Overall statistics and maturity breakdown of your personal cellar." },
+                        { img: "screenshots/CK_VesperAI.png", title: "Vesper AI Sommelier", caption: "Food pairings from your cellar bottles and wine recommendations for your dishes." }
+                    ]
+                },
+                arcaris: {
+                    title: "Arcaris — Liquidity, Cashflow & Arcaris AI",
+                    desc: "A clear picture of your available liquidity, credit card balances, and financial goals without visual clutter.",
+                    highlights: [
+                        "<strong>Clarity-first dashboard:</strong> Instant visibility into real liquidity, non-intrusive goal tracking, and <em>Arcaris Insight</em> — the smart summary highlighting what matters now.",
+                        "<strong>Complete Cashflow module:</strong> Flexible management for multiple income streams, checking accounts, credit card cycles, financial horizons, and historical archives.",
+                        "<strong>Connected ecosystem:</strong> Automatically syncs wine purchases logged in CellarKeep into your current budget cycle."
+                    ],
+                    slots: [
+                        { img: "screenshots/V_dashboard_1.png", title: "Dashboard & Arcaris Insight", caption: "Real available balance, goal progress, and AI summary of priority financial insights." },
+                        { img: "screenshots/V_dashboard_2.png", title: "Cashflow & Credit Cards", caption: "Full control over multiple income sources, checking accounts, credit cards, and expenses." },
+                        { img: "screenshots/v_3.png", title: "Horizons & History", caption: "Non-intrusive financial goal tracking and archive of previous monthly cycles." }
+                    ]
+                }
+            }
+        };
+
+        const translations = {
+            ro: {
+                nav_apps: "Aplicații",
+                nav_plans: "Planuri",
+                nav_ecosystem: "Ecosistem",
+                nav_contact: "Contact",
+                hero_badge: "Nodus Shift — Redefinim conexiunile",
+                hero_title: "Aplicații mobile inteligente, construite pentru claritate.",
+                hero_subtitle: "Dezvoltăm un ecosistem de produse software de nișă alimentate de inteligență artificială, proiectate să simplifice gestionarea colecțiilor personale și a bugetului de zi cu zi.",
+                portfolio_title: "Portofoliu Aplicații",
+                status_dev: "În Dezvoltare",
+                ck_desc: "Asistentul tău digital pentru managementul cramei personale și al rastelelor de vinuri, asistat de somelierul AI Vesper.",
+                ck_f1: "Scanare OCR a etichetelor și inventariere vizuală pe rastele",
+                ck_f2: "Ferestre optime de maturare recalculate dinamic în funcție de temperatura ambientală setată de tine",
+                ck_f3: "Istoric de consum și profil gustativ personal evolutiv",
+                ck_f4: "Analiză gustativă avansată și food pairing cu Vesper AI",
+                ar_desc: "Aplicație inteligentă de control al lichidităților, cashflow-ului și obiectivelor financiare, asistată de Arcaris AI.",
+                ar_f1: "Vizibilitate clară asupra lichidităților și orizonturilor financiare",
+                ar_f2: "Cashflow complet: venituri multiple, cont curent, carduri de credit și arhivă",
+                ar_f3: "Rezumat executiv proactiv prin Arcaris Insight",
+                ar_f4: "Sincronizare automată a achizițiilor din CellarKeep",
+                btn_preview: "📱 Prezentare aplicație",
+                play_badge: "În curând pe Google Play (Closed Testing)",
+                eco_title: "Ecosistem Conectat: CellarKeep ↔ Arcaris",
+                eco_badge: "Sincronizare Securizată",
+                eco_intro: "Aplicațiile Nodus Shift pot funcționa independent sau conectate între ele. Când înregistrezi o sticlă nouă cu preț în <strong>CellarKeep</strong>, valoarea achiziției poate fi sincronizată automat în ciclul bugetar curent din <strong>Arcaris</strong> — fără să introduci datele de două ori.",
+                eco_s1_title: "🔐 Izolare strictă pe User ID",
+                eco_s1_text: "Conexiunea se realizează exclusiv între conturile aceluiași utilizator autentificat, pe baza unui <code>user_id</code> unic și a politicilor de securitate la nivel de rând (Row Level Security).",
+                eco_s2_title: "🛡️ Gateway Criptat (HTTPS / TLS)",
+                eco_s2_text: "Transferul se face printr-un canal securizat server-to-server, transmițând strict metadatele tranzacției (sumă, dată, categorie), fără a expune restul datelor din cramă sau buget.",
+                eco_s3_title: "⚙️ Control Total al Utilizatorului",
+                eco_s3_text: "Sincronizarea este opțională. Tu decizi dacă și când conectezi cele două aplicații, putând dezactiva oricând legătura direct din setări.",
+                contact_title: "Suport &amp; Contact",
+                contact_subtitle: "Ai nevoie de ajutor, vrei să propui o funcționalitate nouă pentru portofoliul Nodus Shift, CellarKeep / Arcaris sau dorești să soliciți ștergerea contului? Alege metoda cea mai comodă:",
+                contact_c1_title: "💬 Direct din aplicație (In-App Chat)",
+                contact_c1_text: "Cea mai rapidă metodă pentru utilizatorii activi. Deschide secțiunea <strong>Setări → Suport &amp; Contact</strong> din CellarKeep sau Arcaris pentru a ne scrie direct.",
+                contact_c1_pill: "Disponibil în meniul aplicației",
+                contact_c2_title: "✉️ Suport prin Email",
+                contact_c2_text: "Pentru întrebări generale, feedback detaliat sau solicitări oficiale privind confidențialitatea și ștergerea datelor contului.",
+                etymology_title: "De unde vin numele?",
+                etymology_text: "Numele din ecosistemul <strong>Nodus Shift</strong> pornesc de la o rădăcină latină comună: <em>Nodus</em> (punct de conexiune) marchează tranziția de la date dispersate la claritate. <strong>Arcaris</strong> vine din latinescul <em>arca</em> (cufăr, trezorerie sigură) pentru bugetul personal, iar <strong>Vesper</strong> evocă liniștea serii în care deschizi o sticlă potrivită în <strong>CellarKeep</strong>.",
+                disclaimer_title: "Notă privind conținutul generat cu Inteligență Artificială:",
+                disclaimer_text: "Răspunsurile, recomandările enologice și de food pairing (Vesper AI), precum și analizele financiare (Arcaris AI) sunt generate automat pe baza modelelor AI și au caracter exclusiv informativ și orientativ. Acestea pot conține erori sau inexactități și nu reprezintă consultanță profesională; deciziile finale aparțin în totalitate utilizatorului.",
+                footer_rights: "&copy; 2026 <strong>Nodus Shift</strong>. Toate drepturile rezervate.",
+                footer_plans: "Planuri &amp; AI"
+            },
+            en: {
+                nav_apps: "Apps",
+                nav_plans: "Plans",
+                nav_ecosystem: "Ecosystem",
+                nav_contact: "Contact",
+                hero_badge: "Nodus Shift — Redefining Connections",
+                hero_title: "Intelligent mobile apps, built for clarity.",
+                hero_subtitle: "We build an ecosystem of niche AI-powered software products designed to simplify personal collection management and everyday budgeting.",
+                portfolio_title: "App Portfolio",
+                status_dev: "In Development",
+                ck_desc: "Your digital assistant for managing your personal wine cellar and racks, powered by the Vesper AI sommelier.",
+                ck_f1: "OCR label scanning and visual rack inventory",
+                ck_f2: "Optimal drinking windows dynamically recalculated based on your ambient storage temperature",
+                ck_f3: "Consumption history and evolving personal palate profile",
+                ck_f4: "Advanced tasting insights and food pairing with Vesper AI",
+                ar_desc: "Smart liquidity, cashflow, and financial goal tracking app powered by Arcaris AI.",
+                ar_f1: "Clear visibility into real liquidity and financial horizons",
+                ar_f2: "Complete cashflow: multiple income streams, checking accounts, credit cards, and archive",
+                ar_f3: "Proactive executive summary through Arcaris Insight",
+                ar_f4: "Automatic sync of wine purchases from CellarKeep",
+                btn_preview: "📱 App Preview",
+                play_badge: "Coming soon on Google Play (Closed Testing)",
+                eco_title: "Connected Ecosystem: CellarKeep ↔ Arcaris",
+                eco_badge: "Secure Sync",
+                eco_intro: "Nodus Shift apps work independently or seamlessly together. When you log a new bottle with a price in <strong>CellarKeep</strong>, the purchase amount can automatically sync to your active budget cycle in <strong>Arcaris</strong> — no double entry required.",
+                eco_s1_title: "🔐 Strict User ID Isolation",
+                eco_s1_text: "Connections occur exclusively between accounts belonging to the same authenticated user via a unique <code>user_id</code> and Row Level Security policies.",
+                eco_s2_title: "🛡️ Encrypted Gateway (HTTPS / TLS)",
+                eco_s2_text: "Transfers run through a secure server-to-server channel, passing strictly transaction metadata (amount, date, category) without exposing the rest of your cellar or budget data.",
+                eco_s3_title: "⚙️ Full User Control",
+                eco_s3_text: "Syncing is strictly optional. You decide if and when to connect both apps, and you can disable the link anytime in settings.",
+                contact_title: "Support &amp; Contact",
+                contact_subtitle: "Need assistance, want to suggest a new feature for Nodus Shift, CellarKeep / Arcaris, or request account deletion? Choose your preferred channel:",
+                contact_c1_title: "💬 Direct In-App Chat",
+                contact_c1_text: "The fastest option for active users. Open <strong>Settings → Support &amp; Contact</strong> inside CellarKeep or Arcaris to message us directly.",
+                contact_c1_pill: "Available inside the app menu",
+                contact_c2_title: "✉️ Email Support",
+                contact_c2_text: "For general inquiries, detailed feedback, or official privacy and account deletion requests.",
+                etymology_title: "Why the names?",
+                etymology_text: "Every name in the <strong>Nodus Shift</strong> ecosystem shares a classical Latin root: <em>Nodus</em> (a point of connection) marks the shift from scattered data to clarity. <strong>Arcaris</strong> draws from the Latin <em>arca</em> (a safe treasury) for personal budgeting, while <strong>Vesper</strong> evokes the calm of evening when opening a great bottle in <strong>CellarKeep</strong>.",
+                disclaimer_title: "Note on AI-Generated Content:",
+                disclaimer_text: "Responses, wine and food pairing recommendations (Vesper AI), and financial insights (Arcaris AI) are automatically generated by AI models for informational and guidance purposes only. They may contain errors or inaccuracies and do not constitute professional advice; final decisions rest solely with the user.",
+                footer_rights: "&copy; 2026 <strong>Nodus Shift</strong>. All rights reserved.",
+                footer_plans: "Plans &amp; AI"
             }
         };
 
         function openPreview(appKey) {
-            const data = appPreviews[appKey];
+            const langPack = appPreviews[currentLang] || appPreviews.ro;
+            const data = langPack[appKey.toLowerCase()];
             if (!data) return;
 
             document.getElementById("modalTitle").textContent = data.title;
@@ -939,238 +1164,42 @@
         function closeZoom() {
             document.getElementById("zoomOverlay").classList.remove("active");
         }
-    </script>
 
-        <!-- Ecosystem & Security Sync Section -->
-        <section id="ecosistem" class="ecosystem-section">
-            <div class="ecosystem-header">
-                <h2>Ecosistem Conectat: CellarKeep ↔ Arcaris</h2>
-                <span class="ecosystem-badge">Sincronizare Securizată</span>
-            </div>
-            <p class="ecosystem-intro">
-                Aplicațiile Nodus Shift pot funcționa independent sau conectate între ele. Când înregistrezi o sticlă nouă cu preț în <strong>CellarKeep</strong>, valoarea achiziției poate fi sincronizată automat în ciclul bugetar curent din <strong>Arcaris</strong> — fără să introduci datele de două ori.
-            </p>
-            <div class="sync-grid">
-                <div class="sync-item">
-                    <h4>🔐 Izolare strictă pe User ID</h4>
-                    <p>
-                        Conexiunea se realizează exclusiv între conturile aceluiași utilizator autentificat, pe baza unui <code>user_id</code> unic și a politicilor de securitate la nivel de rând (Row Level Security).
-                    </p>
-                </div>
-                <div class="sync-item">
-                    <h4>🛡️ Gateway Criptat (HTTPS / TLS)</h4>
-                    <p>
-                        Transferul se face printr-un canal securizat server-to-server, transmițând strict metadatele tranzacției (sumă, dată, categorie), fără a expune restul datelor din cramă sau buget.
-                    </p>
-                </div>
-                <div class="sync-item">
-                    <h4>⚙️ Control Total al Utilizatorului</h4>
-                    <p>
-                        Sincronizarea este opțională. Tu decizi dacă și când conectezi cele două aplicații, putând dezactiva oricând legătura direct din setări.
-                    </p>
-                </div>
-            </div>
-        </section>
+        function setLanguage(lang) {
+            currentLang = (lang === "en") ? "en" : "ro";
+            const dict = translations[currentLang];
+            document.documentElement.lang = currentLang;
 
-        <!-- Contact -->
-        <section id="contact" class="contact-section">
-            <h2>Suport &amp; Contact</h2>
-            <p class="contact-subtitle">
-                Ai nevoie de ajutor, vrei să propui o funcționalitate nouă pentru portofoliul Nodus Shift, CellarKeep / Arcaris sau dorești să soliciți ștergerea contului? Alege metoda cea mai comodă:
-            </p>
-            <div class="contact-methods">
-                <div class="contact-card">
-                    <div>
-                        <h3>💬 Direct din aplicație (In-App Chat)</h3>
-                        <p>
-                            Cea mai rapidă metodă pentru utilizatorii activi. Deschide secțiunea <strong>Setări → Suport & Contact</strong> din CellarKeep sau Arcaris pentru a ne scrie direct.
-                        </p>
-                    </div>
-                    <span class="inapp-pill">Disponibil în meniul aplicației</span>
-                </div>
-                <div class="contact-card">
-                    <div>
-                        <h3>✉️ Suport prin Email</h3>
-                        <p>
-                            Pentru întrebări generale, feedback detaliat sau solicitări oficiale privind confidențialitatea și ștergerea datelor contului.
-                        </p>
-                    </div>
-                    <a href="mailto:nodus.shift@gmail.com" class="email-btn">
-                        nodus.shift@gmail.com
-                    </a>
-                </div>
-            </div>
-        </section>
-        
-        <!-- Etimologie Nodus Shift -->
-        <section class="etymology-box" aria-labelledby="etymology-title">
-            <span class="icon" aria-hidden="true">🏛️</span>
-            <div>
-                <h3 id="etymology-title" data-i18n="etymology_title">De unde vin numele?</h3>
-                <p data-i18n="etymology_text">
-                    Numele din ecosistemul <strong>Nodus Shift</strong> pornesc de la o rădăcină latină comună:
-                    <em>Nodus</em> (punct de conexiune) marchează tranziția de la date dispersate la claritate.
-                    <strong>Arcaris</strong> vine din latinescul <em>arca</em> (cufăr, trezorerie sigură) pentru bugetul personal,
-                    iar <strong>Vesper</strong> evocă liniștea serii în care deschizi o sticlă potrivită în <strong>CellarKeep</strong>.
-                </p>
-            </div>
-        </section>
+            document.querySelectorAll("[data-i18n]").forEach((el) => {
+                const key = el.getAttribute("data-i18n");
+                if (dict[key]) {
+                    el.innerHTML = dict[key];
+                }
+            });
 
-        <!-- AI Disclaimer -->
-        <aside class="ai-disclaimer" role="note">
-            <span class="icon" aria-hidden="true">ℹ️</span>
-            <div>
-                <strong>Notă privind conținutul generat cu Inteligență Artificială:</strong> Răspunsurile, recomandările enologice și de food pairing (Vesper AI), precum și analizele financiare (Arcaris AI) sunt generate automat pe baza modelelor AI și au caracter exclusiv informativ și orientativ. Acestea pot conține erori sau inexactități și nu reprezintă consultanță profesională; deciziile finale aparțin în totalitate utilizatorului.
-            </div>
-        </aside>
-    </main>
+            document.querySelectorAll("[data-href-ro]").forEach((link) => {
+                const targetHref = link.getAttribute(`data-href-${currentLang}`);
+                if (targetHref) {
+                    link.setAttribute("href", targetHref);
+                }
+            });
 
-    <!-- Preview Modal (Gata pentru screenshots) -->
-    <div id="previewModal" class="modal-backdrop" onclick="closePreviewOnBackdrop(event)">
-        <div class="modal-box">
-            <div class="modal-top">
-                <h3 id="modalTitle">Prezentare aplicație</h3>
-                <button type="button" class="modal-close" onclick="closePreview()" aria-label="Închide">&times;</button>
-            </div>
-            <p id="modalDesc" style="color: var(--text-secondary); font-size: 0.95rem;"></p>
-            <div id="modalShots" class="screenshots-placeholder"></div>
-        </div>
-    </div>
+            document.querySelectorAll(".lang-btn").forEach((btn) => {
+                btn.classList.toggle("active", btn.getAttribute("data-lang") === currentLang);
+            });
 
-    <footer>
-        <div class="container footer-content">
-            <div>
-                &copy; 2026 <strong>Nodus Shift</strong>. Toate drepturile rezervate.
-            </div>
-            <div class="footer-links">
-             <a href="plans.html">Planuri &amp; AI</a>
-             <a href="cellarkeep-privacy.html">CellarKeep Privacy</a>
-             <a href="cellarkeep-terms.html">CellarKeep Terms</a>
-             <a href="arcaris-privacy.html">Arcaris Privacy</a>
-             <a href="arcaris-terms.html">Arcaris Terms</a>
-         </div>
-        </div>
-    </footer>
-
-    <script>
-        const appPreviews = {
-            cellarkeep: {
-                title: "CellarKeep — Cramă Digitală & Vesper AI",
-                desc: "Organizează-ți colecția de vinuri pe rastele virtuale, urmărește fiecare degustare și descoperă-ți preferințele reale.",
-                highlights: [
-                    "<strong>Istoric complet de consum:</strong> Păstrezi jurnalul sticlelor deschise, notele de degustare și evoluția colecției în timp.",
-                    "<strong>Profil gustativ personal:</strong> Statistici clare generate strict pe baza istoricului tău real (soiuri, regiuni, stiluri preferate).",
-                    "<strong>Profil gustativ avansat (Vesper AI):</strong> Somelierul AI analizează nuanțele din istoricul tău de consum pentru a-ți sugera sticle noi și asocieri culinare."
-                ],
-                slots: [
-                    "📸 Captură ecran: Gestiune Rastele (În curând)",
-                    "📊 Captură ecran: Profil Gustativ & Istoric (În curând)",
-                    "🤖 Captură ecran: Vesper AI Sommelier (În curând)"
-                ]
-            },
-            Arcaris: {
-                title: "Arcaris — Lichidități, Cashflow & Arcaris AI",
-                desc: "O imagine clară asupra banilor disponibili, a datoriilor pe carduri și a obiectivelor tale, fără zgomot vizual.",
-                highlights: [
-                    "<strong>Dashboard orientat pe claritate:</strong> Vizibilitate instantă asupra lichidităților reale, urmărire neinvazivă a orizonturilor setate și <em>Arcaris Insight</em> — rezumatul inteligent care îți semnalează exact ce contează acum.",
-                    "<strong>Modul complet de Cashflow:</strong> Administrare flexibilă pentru surse multiple de venit, cont curent, gestiunea dedicată a cardurilor de credit, obiective (orizonturi) și arhivă istorică.",
-                    "<strong>Ecosistem conectat:</strong> Preia automat achizițiile de vinuri înregistrate în CellarKeep în ciclul bugetar curent."
-                ],
-                slots: [
-                    "📊 Captură ecran: Dashboard & Arcaris Insight (În curând)",
-                    "💳 Captură ecran: Cashflow, Venituri & Carduri (În curând)",
-                    "🎯 Captură ecran: Orizonturi & Sincronizare (În curând)"
-                ]
-            }
-        };
-
-        function openPreview(appKey) {
-            const data = appPreviews[appKey];
-            if (!data) return;
-
-            document.getElementById("modalTitle").textContent = data.title;
-            
-            let descHtml = `<p style="margin-bottom: 14px;">${data.desc}</p>`;
-            if (data.highlights) {
-                descHtml += `<ul class="feature-list" style="margin-bottom: 16px;">` +
-                    data.highlights.map(item => `<li>${item}</li>`).join("") +
-                    `</ul>`;
-            }
-            document.getElementById("modalDesc").innerHTML = descHtml;
-
-            const container = document.getElementById("modalShots");
-            container.innerHTML = data.slots
-                .map(text => `<div class="shot-slot">${text}</div>`)
-                .join("");
-
-            document.getElementById("previewModal").classList.add("active");
-        }
-        function closePreview() {
-            document.getElementById("previewModal").classList.remove("active");
+            localStorage.setItem("nodus_lang", currentLang);
         }
 
-        function closePreviewOnBackdrop(event) {
-            if (event.target.id === "previewModal") {
-                closePreview();
-            }
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+            btn.addEventListener("click", () => setLanguage(btn.getAttribute("data-lang")));
+        });
+
+        const savedLang = localStorage.getItem("nodus_lang") || "ro";
+        if (savedLang !== "ro") {
+            setLanguage(savedLang);
         }
     </script>
-    <script>
-  const translations = {
-    ro: {
-      nav_plans: "Planuri și Credite AI",
-      hero_subtitle: "Aplicații mobile inteligente construite pentru claritate și utilitate zilnică.",
-      cellarkeep_desc: "Managementul cramei personale, estimarea ferestrei de maturitate și somelierul <strong>Vesper AI</strong>.",
-      arcaris_desc: "Controlul bugetului personal, flux de numerar și asistență financiară cu <strong>Arcaris AI</strong>.",
-      etymology_title: "De unde vin numele?",
-      etymology_text: "Numele din ecosistemul <strong>Nodus Shift</strong> pornesc de la o rădăcină latină comună: <em>Nodus</em> (punct de conexiune) marchează tranziția de la date dispersate la claritate. <strong>Arcaris</strong> vine din latinescul <em>arca</em> (cufăr, trezorerie sigură) pentru bugetul personal, iar <strong>Vesper</strong> evocă liniștea serii în care deschizi o sticlă potrivită în <strong>CellarKeep</strong>.",
-      footer_privacy_ck: "Confidențialitate CellarKeep",
-      footer_terms_ck: "Termeni CellarKeep",
-      footer_privacy_ar: "Confidențialitate Arcaris",
-      footer_terms_ar: "Termeni Arcaris"
-    },
-    en: {
-      nav_plans: "Plans & AI Credits",
-      hero_subtitle: "Intelligent mobile applications built for daily clarity and practical utility.",
-      cellarkeep_desc: "Personal wine cellar management, drinking window estimation, and the <strong>Vesper AI</strong> sommelier.",
-      arcaris_desc: "Personal budget tracking, cashflow visibility, and financial guidance with <strong>Arcaris AI</strong>.",
-      etymology_title: "Why the names?",
-      etymology_text: "Every name in the <strong>Nodus Shift</strong> ecosystem shares a classical Latin root: <em>Nodus</em> (a point of connection) marks the shift from scattered data to clarity. <strong>Arcaris</strong> draws from the Latin <em>arca</em> (a safe treasury) for personal budgeting, while <strong>Vesper</strong> evokes the calm of evening when opening a great bottle in <strong>CellarKeep</strong>.",
-      footer_privacy_ck: "CellarKeep Privacy Policy",
-      footer_terms_ck: "CellarKeep Terms",
-      footer_privacy_ar: "Arcaris Privacy Policy",
-      footer_terms_ar: "Arcaris Terms"
-    }
-  };
-
-  function setLanguage(lang) {
-    const dict = translations[lang] || translations.ro;
-    document.documentElement.lang = lang;
-
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const key = el.getAttribute("data-i18n");
-      if (dict[key]) {
-        el.innerHTML = dict[key];
-      }
-    });
-
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
-      btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
-    });
-
-    localStorage.setItem("nodus_lang", lang);
-  }
-
-  document.querySelectorAll(".lang-btn").forEach((btn) => {
-    btn.addEventListener("click", () => setLanguage(btn.getAttribute("data-lang")));
-  });
-
-  // Inițializare la încărcare (păstrează alegerea salvată sau implicit 'ro')
-  const savedLang = localStorage.getItem("nodus_lang") || "ro";
-  if (savedLang !== "ro") {
-    setLanguage(savedLang);
-  }
-</script>
 
 </body>
 </html>
