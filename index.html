@@ -96,6 +96,48 @@
         .nav-links a:hover {
             color: var(--text-primary);
         }
+        /* Toggle RO | EN integrat în .nav-links */
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background-color: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            font-size: 0.8rem;
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 2px 4px;
+            font-family: inherit;
+            font-size: inherit;
+            font-weight: inherit;
+            line-height: 1;
+            transition: color 0.2s ease;
+        }
+
+        .lang-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .lang-btn.active {
+            color: var(--text-primary);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .lang-sep {
+            color: var(--border-color);
+            user-select: none;
+            line-height: 1;
+        }
 
         /* Hero Section */
         .hero {
@@ -590,39 +632,6 @@
             border-radius: 12px;
             box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
         }
-        /* Toggle RO / EN în header */
-        .lang-switch {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.35rem;
-          background: rgba(255, 255, 255, 0.06);
-          border: 1px solid rgba(255, 255, 255, 0.14);
-          border-radius: 999px;
-          padding: 0.25rem 0.65rem;
-          font-size: 0.85rem;
-          font-weight: 600;
-        }
-        
-        .lang-btn {
-          background: none;
-          border: none;
-          color: #9ca3af;
-          cursor: pointer;
-          padding: 0.15rem 0.3rem;
-          border-radius: 4px;
-          transition: color 0.2s ease;
-        }
-        
-        .lang-btn.active {
-          color: #ffffff;
-          text-decoration: underline;
-          text-underline-offset: 4px;
-        }
-        
-        .lang-sep {
-          color: #4b5563;
-          user-select: none;
-        }
         
         /* Bloc etimologie */
         .etymology-box {
@@ -699,24 +708,23 @@
 </head>
 <body>
 
-    <header>
+<header>
         <div class="container nav-wrapper">
-            <a href="#" class="brand">
-                <img src="nodus-logo.png" alt="Nodus Shift" class="brand-logo">
-                Nodus Shift
+            <a href="index.html" class="brand">
+                <img src="logo.png" alt="Nodus Shift" class="brand-logo">
+                <span>Nodus Shift</span>
             </a>
+
             <nav class="nav-links">
-             <a href="#aplicatii">Aplicații</a>
-             <a href="#ecosistem">Sincronizare AI</a>
-             <a href="plans.html">Planuri &amp; Credite AI</a>
-             <a href="#contact">Suport &amp; Contact</a>
+                <a href="#apps" data-i18n="nav_apps">Aplicații</a>
+                <a href="plans.html" data-i18n="nav_plans">Planuri</a>
+                
+                <div class="lang-switch" role="group" aria-label="Language selector">
+                    <button type="button" class="lang-btn active" data-lang="ro">RO</button>
+                    <span class="lang-sep">|</span>
+                    <button type="button" class="lang-btn" data-lang="en">EN</button>
+                </div>
             </nav>
-        </div>
-        <!-- În <header> / <nav> -->
-        <div class="lang-switch" role="group" aria-label="Language selector">
-          <button type="button" class="lang-btn active" data-lang="ro">RO</button>
-          <span class="lang-sep">|</span>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
         </div>
     </header>
 
