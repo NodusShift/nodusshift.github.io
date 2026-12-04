@@ -87,6 +87,7 @@
 
         .nav-links {
             display: flex;
+            align-items: center;
             gap: 24px;
             font-size: 0.95rem;
             color: var(--text-secondary);
@@ -625,22 +626,34 @@
         
         /* Bloc etimologie */
         .etymology-box {
-          margin: 2.5rem auto;
-          padding: 1.5rem 1.75rem;
-          border-left: 3px solid #6366f1;
-          background: rgba(255, 255, 255, 0.03);
-          border-radius: 0 12px 12px 0;
-          max-width: 820px;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+            padding: 1.15rem 1.35rem;
+            margin: 1.5rem 0;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-left: 3px solid #6366f1;
+        }
+        
+        .etymology-box .icon {
+            font-size: 1.15rem;
+            line-height: 1.5;
+            flex-shrink: 0;
         }
         
         .etymology-box h3 {
-          margin: 0 0 0.6rem 0;
-          font-size: 1.1rem;
+            margin: 0 0 0.35rem 0;
+            font-size: 0.98rem;
+            font-weight: 600;
         }
         
         .etymology-box p {
-          margin: 0;
-          line-height: 1.65;
+            margin: 0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--text-secondary, #9ca3af);
         }
         
         /* Footer */
@@ -980,6 +993,20 @@
                 </div>
             </div>
         </section>
+        
+        <!-- Etimologie Nodus Shift -->
+        <section class="etymology-box" aria-labelledby="etymology-title">
+            <span class="icon" aria-hidden="true">🏛️</span>
+            <div>
+                <h3 id="etymology-title" data-i18n="etymology_title">De unde vin numele?</h3>
+                <p data-i18n="etymology_text">
+                    Numele din ecosistemul <strong>Nodus Shift</strong> pornesc de la o rădăcină latină comună:
+                    <em>Nodus</em> (punct de conexiune) marchează tranziția de la date dispersate la claritate.
+                    <strong>Arcaris</strong> vine din latinescul <em>arca</em> (cufăr, trezorerie sigură) pentru bugetul personal,
+                    iar <strong>Vesper</strong> evocă liniștea serii în care deschizi o sticlă potrivită în <strong>CellarKeep</strong>.
+                </p>
+            </div>
+        </section>
 
         <!-- AI Disclaimer -->
         <aside class="ai-disclaimer" role="note">
@@ -1001,17 +1028,6 @@
             <div id="modalShots" class="screenshots-placeholder"></div>
         </div>
     </div>
-
-    <!-- În <main>, deasupra lui <footer> -->
-        <section class="etymology-box" aria-labelledby="etymology-title">
-          <h3 id="etymology-title" data-i18n="etymology_title">De unde vin numele?</h3>
-          <p data-i18n="etymology_text">
-            Numele din ecosistemul <strong>Nodus Shift</strong> pornesc de la o rădăcină latină comună:
-            <em>Nodus</em> (punct de conexiune) marchează tranziția de la date dispersate la claritate.
-            <strong>Arcaris</strong> vine din latinescul <em>arca</em> (cufăr, trezorerie sigură) pentru bugetul personal,
-            iar <strong>Vesper</strong> evocă liniștea serii în care deschizi o sticlă potrivită în <strong>CellarKeep</strong>.
-          </p>
-        </section>
 
     <footer>
         <div class="container footer-content">
