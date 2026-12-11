@@ -47,6 +47,18 @@
             font-size: 0.93rem;
             color: #e5e7eb;
         }
+        .delete-box {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-left: 3px solid #ef4444;
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin: 14px 0 20px;
+        }
+        .delete-box:target {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+        }
         h1 { font-size: 1.85rem; margin-bottom: 8px; }
         .meta { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 24px; }
         h2 { font-size: 1.2rem; margin: 28px 0 10px; color: #e5e7eb; }
@@ -60,7 +72,7 @@
         <a href="index.html" class="back-link">&larr; Înapoi la Nodus Shift</a>
         <div class="doc-card">
             <h1>Politica de Confidențialitate — Arcaris</h1>
-            <p class="meta">Ultima actualizare: Noiembrie 2026 &bull; Dezvoltat de Nodus Shift</p>
+            <p class="meta">Ultima actualizare: Decembrie 2026 &bull; Dezvoltat de Nodus Shift</p>
 
             <div class="short-version">
                 <strong>Pe scurt:</strong> Datele tale financiare îți aparțin exclusiv ție. Nu cerem parole bancare sau numere de card, nu vindem date, nu afișăm reclame, iar totul este stocat criptat în Uniunea Europeană.
@@ -100,8 +112,18 @@
 
             <h2>5. Păstrarea și ștergerea datelor</h2>
             <p>
-                Puteți modifica, arhiva sau șterge înregistrările financiare oricând din aplicație. Ștergerea contului elimină definitiv toate datele personale și financiare asociate. Puteți solicita ștergerea contului direct din setările aplicației sau trimițând un e-mail la <a href="mailto:nodus.shift@gmail.com">nodus.shift@gmail.com</a> (procesată în maximum 30 de zile).
+                Puteți modifica, arhiva sau șterge înregistrările financiare oricând din aplicație. Datele sunt păstrate atât timp cât contul dumneavoastră <strong>Arcaris</strong> rămâne activ.
             </p>
+            <div id="delete-account" class="delete-box">
+                <p><strong>Cum solicitați ștergerea contului Arcaris (Nodus Shift):</strong></p>
+                <ul>
+                    <li><strong>Direct din aplicație (imediat):</strong> Deschideți aplicația <strong>Arcaris</strong> &rarr; <em>Meniu (&#9776;) &rarr; Cont &rarr; Șterge Contul</em> și confirmați parola. Ștergerea se execută instantaneu.</li>
+                    <li><strong>Prin e-mail (fără a reinstala aplicația):</strong> Trimiteți o solicitare de pe adresa de e-mail asociată contului la <a href="mailto:nodus.shift@gmail.com?subject=Stergere%20cont%20Arcaris">nodus.shift@gmail.com</a> cu subiectul <em>„Ștergere cont Arcaris”</em>. Solicitarea este procesată în maximum <strong>30 de zile</strong>.</li>
+                </ul>
+                <p style="margin-bottom: 0;">
+                    <strong>Date șterse definitiv:</strong> Contul de autentificare, profilul, sursele de venit, cheltuielile fixe, cardurile de credit și achizițiile asociate, istoricul tranzacțiilor, snapshot-urile, obiectivele (Orizonturi), mesajele de suport și legăturile de sincronizare externă. Eventualele evidențe fiscale obligatorii pentru achiziții procesate prin Google Play sunt păstrate exclusiv conform termenelor legale aplicabile.
+                </p>
+            </div>
 
             <h2>6. Drepturile dumneavoastră (GDPR)</h2>
             <p>
@@ -110,7 +132,7 @@
 
             <h2>7. Contact</h2>
             <p>
-                Pentru întrebări privind confidențialitatea, scrieți-ne la <a href="mailto:nodus.shift@gmail.com">nodus.shift@gmail.com</a> sau folosiți secțiunea <em>Setări &rarr; Suport &amp; Contact</em> din aplicație.
+                Pentru întrebări privind confidențialitatea, scrieți-ne la <a href="mailto:nodus.shift@gmail.com">nodus.shift@gmail.com</a> sau folosiți secțiunea <em>Meniu &rarr; Suport &amp; Contact</em> din aplicație.
             </p>
         </div>
     </div>
